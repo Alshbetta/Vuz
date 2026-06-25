@@ -1,0 +1,56 @@
+﻿15. Иерархия наследования и преобразование типов.
+Аппарат наследования классов предусматривает возможности преобразования типов между суперклассом и подклассом. Преобразование типов в каком-то смысле является формальным. Сам объект при таком преобразовании не изменяется, преобразование относится только к типу ссылки на объект. Различаются два вида преобразований типов — upcasting и downcasting. Повышающее преобразование (upcasting) — это преобразование от типа порожденного класса (от подкласса) к базовому (суперклассу). Такое преобразование допустимо всегда. На него нет никаких ограничений и для его проведения не требуется применять никаких дополнительных синтаксических конструкций. Это связано с тем, что объект подкласса всегда в себе содержит как свою часть объект суперкласса. Понижающее преобразование (downcasting) — это преобразование от суперкласса к подклассу. Такое преобразование имеет ряд ограничений. Во-первых, оно может задаваться только явно при помощи операции преобразования типов. Во-вторых, объект, подвергаемый преобразованию, реально должен быть того класса, к которому он преобразуется. Если это не так, то возникает исключение ClassCastException в процессе выполнения программы. Допустим, у нас есть следующая иерархия классов:
+public class Program {
+    public static void main(String[] args) {
+        Person tom = new Person("Tom");
+        tom.display();
+        Person sam = new Employee("Sam", "Oracle");
+        sam.display();
+        Person bob = new Client("Bob", "DeutscheBank", 3000);
+        bob.display();
+    }
+}
+class Person {
+    private String name;
+    public Person(String name) {this.name = name;}
+    public String getName() {return name;}
+    public void display() {System.out.printf("Person %s \n", name);}
+}
+class Employee extends Person {
+    private String company;
+    public Employee(String name, String company) {
+        super(name);
+        this.company = company;
+    }
+    public String getCompany() {return company;}
+    public void display() {System.out.printf("Employee %s works in %s \n", super.getName(), company);}
+}
+class Client extends Person {
+    private int sum; // Переменная для хранения суммы на счете
+    private String bank;
+    public Client(String name, String bank, int sum) {
+        super(name);
+        this.bank = bank;
+        this.sum = sum;
+    }
+    public void display() {System.out.printf("Client %s has account in %s \n", super.getName(), bank);}
+    public String getBank() {return bank;}
+    public int getSum() {return sum;}
+}
+В этой иерархии классов можно проследить следующую цепь наследования: Object (все классы неявно наследуются от типа Object) -> Person -> Employee|Client.
+Суперклассы обычно размещаются выше подклассов, поэтому на вершине наследования находится класс Object, а в самом низу Employee и Client. Объект подкласса также представляет объект суперкласса. 
+Оператор instanceof
+Нередко данные приходят извне, и мы можем точно не знать, какой именно объект эти данные представляют. Соответственно возникает большая вероятность столкнуться с ошибкой. Оператор instanceof нужен, чтобы проверить, был ли объект, на который ссылается переменная X, создан на основе какого-либо класса Y.
+Object kate = new Client("Kate", "DeutscheBank", 2000); 
+if(kate instanceof Employee){ 
+Employee employeeKate = (Employee) kate;
+employeeKate.display(); 
+} 
+else{ System.out.println("Conversion is invalid"); }
+Выражение kate instanceof Employee проверяет, является ли переменная kate объектом типа Employee. Но так как в данном случае явно не является, то такая проверка вернет значение false, и преобразование не сработает.
+Начиная с версии Java 16 мы можем упростить преобразование типов следующим образом:
+kate instanceof Client clientKate
+Выражение проверяет, представляет ли переменная kate класс Client, и если представляет (то есть оператор instanceof возвращает true), то создает переменную clientKate типа Client. И в дальнейшем мы можем использовать эту переменную clientKate и производить с ней различные операции.
+
+
+

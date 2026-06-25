@@ -1,0 +1,79 @@
+using System;
+
+class Laba_02
+{
+
+    static void Swap(ref int e1, ref int e2)
+    {
+        var temp = e1;
+        e1 = e2;
+        e2 = temp;
+    }
+
+    //сортировка перемешиванием
+    static int[] ShakerSort1(int[] myint)
+    {
+        int left = 0,
+            right = myint.Length - 1,
+            count = 0,perest = 0;
+
+        while (left < right)
+        {
+            for (int i = left; i < right; i++)
+            {
+                count++;
+                if (myint[i] > myint[i + 1])
+                {
+                    perest++;
+                    Swap(ref myint[i], ref myint[i + 1]);
+                }
+            }
+            right--;
+
+            for (int i = right; i > left; i--)
+            {
+                count++;
+                if (myint[i - 1] > myint[i])
+                {
+                    perest++;
+                    Swap(ref myint[i - 1], ref myint[i]);
+                }
+            }
+            left++;
+        }
+        Console.WriteLine("\nКоличество сравнений = {0}", count.ToString());
+        Console.WriteLine("\nКоличество перестановок = {0}", perest.ToString());
+        return myint;
+    }
+
+
+    public static void Main()
+    {
+        Console.WriteLine("Шейкерная сортировка (сортировка обменом) ");
+        Random rnd = new Random();
+        Console.WriteLine("Enter the number: ");
+        int n = Convert.ToInt32(Console.ReadLine());
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.Length; i++)
+        {
+            var _r = rnd.Next(0, 100);
+            if (!(arr.Contains(_r)))
+            {
+                arr[i] = _r;
+            }
+            else
+            {
+                i--;
+            }
+        }
+     
+        Console.WriteLine();
+        Console.WriteLine("Неотсортированный массив: {0}", string.Join(", ", arr));
+
+        Console.WriteLine();
+        Console.WriteLine("Отсортированный массив: {0}", string.Join(", ", ShakerSort1(arr)));
+
+        Console.WriteLine();
+    }
+
+}

@@ -1,0 +1,20 @@
+﻿using System;
+
+namespace ConsoleApp35
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+
+            int sum = 0;
+            for (int i = 1; i <= 90; i++)
+            {
+                sum += i;}
+                Console.WriteLine(sum);
+                Console.ReadKey();
+            
+        }
+    }
+}

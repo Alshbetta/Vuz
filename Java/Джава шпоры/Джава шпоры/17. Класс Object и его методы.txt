@@ -1,0 +1,82 @@
+﻿17. Класс Object и его методы 
+     Хотя мы можем создать обычный класс, который не является наследником, но фактически все классы наследуются от класса Object. Все остальные классы, даже те, которые мы добавляем в свой проект, являются неявно производными от класса Object. Поэтому все типы и классы могут реализовать те методы, которые определены в классе Object. Рассмотрим некоторые из них. 
+Получение типа объекта и метод getClass 
+      Метод getClass позволяет получить тип данного объекта:
+1 Person tom = new Person("Tom");
+2 System.out.println(tom.getClass()); // class Person
+
+ toString
+       Метод toString служит для получения представления данного объекта в виде строки. По умолчанию возвращает имя_класса@hashcode в 16-ричной системе. Например:
+1 public class Program{ 
+2
+3      public static void main(String[] args) {
+4
+5          Person tom = new Person("Tom");
+6          System.out.println(tom.toString()); // Будет выводить что-то наподобие Person@7960847b
+7      }
+8 }
+9  class Person {
+10    private String name;
+11    public Person(String name){ this.name=name; } 
+12 }
+ 
+     Полученное значение (в данном случае Person@7960847b) вряд ли может служить хорошим строковым описанием объекта. Поэтому метод toString() нередко переопределяют. Например:
+1 public class Program{ 
+2 
+3    public static void main(String[] args) { 
+4 
+5       Person tom = new Person("Tom"); 
+6       System.out.println(tom.toString()); // Person Tom 
+7    } 
+8 } 
+9 class Person {
+10    private String name; 
+11    
+12    public Person(String name){ this.name=name; }
+13     
+14    @Override 
+15    public String toString(){ return "Person " + name; } 
+16 } 
+
+Метод hashCode 
+      Метод hashCode - это целое число, генерируемое на основе конкретного объекта. Значение по умолчанию - целочисленный адрес в памяти. Его можно рассматривать как шифр с уникальным значением или его хэш-код. По данному числу, например, можно сравнивать объекты. 
+Например, выведем представление вышеопределенного объекта: 
+1 Person tom = new Person("Tom");
+2 System.out.println(tom.hashCode()); // 2036368507 
+
+Но мы можем задать свой алгоритм определения хэш-кода объекта:
+1 class Person { 
+2    private String name;
+3    
+4    public Person(String name){ this.name=name; }
+5
+6    @Override 
+7    public int hashCode(){ return 10 * name.hashCode() + 20456; } 
+8 } 
+
+Метод equals 
+      Метод equals сравнивает два объекта на равенство. 
+      Операция == не рекомендуется для сравнения объектов в Java. Дело в том, что при сравнении объектов, операция == вернет true лишь в одном случае — когда ссылки указывают на один и тот же объект. В данном случае не учитывается содержимое переменных класса.
+1 public class Program{
+2    
+3    public static void main(String[] args) {
+4
+5        Person tom = new Person("Tom");
+6        Person bob = new Person("Bob");
+7        System.out.println(tom.equals(bob)); // false
+8
+9        Person tom2 = new Person("Tom");
+10      System.out.println(tom.equals(tom2)); // true } } 
+13 class Person {
+14    private String name;
+15
+16    public Person(String name){ this.name=name; }
+17    
+18    @Override
+19    public boolean equals(Object obj){
+20
+21        if (!(obj instanceof Person)) return false;
+22        Person p = (Person)obj;
+23        return this.name.equals(p.name); 
+24     } } 
+Метод equals принимает в качестве параметра объект любого типа, который мы затем приводим к текущему, если они являются объектами одного класса

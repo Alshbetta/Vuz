@@ -1,0 +1,59 @@
+﻿37. Stream API. Метод reduce. Тип Optional.
+В методе reduce() можно свести поток к единому значению по собственно-разработанным критериям.
+Примеры таких критериев:
+• вычислить сумму элементов потока данных;
+• вычислить произведение элементов потока данных;
+• другие произвольные критерии.
+ При реализации этого емтода надо обязательно отправлять туда в качестве одного из параметров  лямбда-выражение, реализующее функцию накопления. Функция накопления оперирует двумя значениями и возвращает некоторый результат
+Пример. В примере определяется сумма элементов потока данных типа Double.
+public class StreamAPI {
+  public static void main(String[] args) {
+    // Метод reduce() - использует функцию сведения к элементам потока
+    // В примере вычисляется среднее арифметическое элементов потока данных
+    // 1. Создать набор данных типа Double
+    ArrayList<Double> AL = new ArrayList<Double>();
+    AL.add(25.0); AL.add(17.0); AL.add(33.0);    
+    AL.add(27.0); AL.add(11.0); AL.add(18.0);
+    // 2. Получить поток данных типа Double из набора AL
+    Stream<Double> stream = AL.stream();
+    // 3. Объявить бинарный оператор, возвращающий тип Double
+    BinaryOperator<Double> accumulator;
+    // 4. Для двух операндов реализовать вычисление суммы
+    accumulator = (value1, value2) -> {
+      return value1+value2;
+    };
+    // 5. Вызвать функцию reduce() и вывести результат
+    Optional<Double> sum = stream.reduce(accumulator);
+    System.out.println("sum = " + sum.get());} }
+Результат выполнения sum = 131.0
+Тип Optional
+   Ряд операций сведения, такие как min, max, reduce, возвращают объект Optional<T>. Этот объект фактически обертывает результат операции. После выполнения операции с помощью метода get() объекта Optional мы можем получить его значение:
+Но что, если поток не содержит вообще никаких данных:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13import java.util.Optional; import java.util.ArrayList; import java.util.Arrays; public class Program { public static void main(String[] args) {
+ ArrayList<Integer> numbers = new ArrayList<Integer>(); numbers.addAll(Arrays.asList(new Integer[]{1,2,3,4,5,6,7,8,9})); Optional<Integer> min = numbers.stream().min(Integer::compare); System.out.println(min.get()); // 1 }
+}
+   Самой простой способ избежать подобной ситуации - это предварительная проверка наличия значения в Optional с помощью метода isPresent(). Онвозвращает true, если значение присутствует в Optional, и false, если значение отсутствует:
+1
+2
+3ArrayList<Integer> numbers = new ArrayList<Integer>();
+Optional<Integer> min = numbers.stream().min(Integer::compare); if(min.isPresent()){ System.out.println(min.get()); }      orElse
+Метод orElse() позволяет определить альтернативное значение, которое будет     возвращаться, если Optional не получит из потока какого-нибудь значения:
+       orElseGet
+Метод orElseGet() позволяет задать функцию, которая будет возвращать значение по умолчанию:
+      orElseThrow
+Еще один метод - orElseThrow позволяет сгенерировать исключение, если Optional не содержит значения:
+      Обработка полученного значения
+Метод ifPresent() определяет действия со значением в Optional, если значение имеется:
+В метод ifPresent передается функция, которая принимает один параметр - значение из Optional .Метод ifPresentOrElse() позволяет определить альтернативную логику на случай, если значение в Optional отсутствует:

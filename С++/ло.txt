@@ -1,0 +1,352 @@
+#include <iostream>
+#include <queue>   //реализация очереди
+
+using namespace std;
+
+// Функция добавления элемента в конец очереди
+void push(queue<int>& q, int element) {
+    q.push(element);  
+}
+
+// Функция удаления элемента из начала очереди
+void pop(queue<int>& q) {
+    if (!q.empty()) {
+        q.pop();
+    }
+}
+
+// Функция определения значения в начале очереди (без удаления)
+int peek(const queue<int>& q) {
+    if (!q.empty()) {
+        return q.front();
+    }
+    return -1; // Возвращаем -1, если очередь пуста
+}
+
+// Функция вывода элементов очереди на экран
+void queuelist(const queue<int>& q) {
+    if (!q.empty()) {
+        queue<int> temp = q;
+        while (!temp.empty()) {
+            cout << temp.front() << " ";
+            temp.pop();
+        }
+        cout << endl;
+    }
+    else {
+        cout << "Очередь пуста" << endl;
+    }
+}
+
+// Функция определения, пуста ли очередь или нет
+bool isEmpty(const queue<int>& q) {
+    return q.empty();
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    queue<int> queue1; //создается пустая очередь queue1
+
+    int numElements;
+    cout << "Введите количество элементов в очереди: ";
+    cin >> numElements;
+
+    cout << "Введите элементы очереди: ";
+    for (int i = 0; i < numElements; i++) {
+        int element;
+        cin >> element;
+        push(queue1, element);
+    }
+
+    cout << "Очередь после добавления элементов: ";
+    queuelist(queue1);
+
+    pop(queue1);
+
+    cout << "Очередь после удаления элемента: ";
+    queuelist(queue1);
+
+    int frontElement = peek(queue1);
+    cout << "Значение в начале очереди: " << frontElement << endl;
+
+    bool empty = isEmpty(queue1);
+    cout << "Очередь пуста? " << (empty ? "Да" : "Нет") << endl; //тернарный оператор
+
+    return 0;
+}
+
+----------------------------------------------------------------------
+
+#include <iostream>
+#include <stack>
+#include <random>
+
+using namespace std;
+
+void swapMinMax(stack<int>& s) {
+    if (s.empty()) {
+        return;
+    }
+
+    int minElement = s.top();
+    int maxElement = s.top();
+
+    // Находим минимальный и максимальный элементы в стеке
+    stack<int> temp = s;
+    while (!temp.empty()) {
+        int element = temp.top();
+        if (element < minElement) {
+            minElement = element;
+        }
+        if (element > maxElement) {
+            maxElement = element;
+        }
+        temp.pop();
+    }
+
+    // Заменяем минимальный и максимальный элементы в стеке
+    stack<int> newStack;  // Создаем временный стек
+    while (!s.empty()) {
+        int element = s.top();
+        s.pop();
+        if (element == minElement) {
+            element = maxElement;
+        }
+        else if (element == maxElement) {
+            element = minElement;
+        }
+        newStack.push(element);
+    }
+
+    // Заменяем исходный стек новым стеком с замененными элементами
+    s = newStack;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int n;
+    cout << "Введите количество узлов в стеке: ";
+    cin >> n;
+
+    stack<int> myStack;  // Создаем пустой стек
+
+    // Заполняем стек числами из отрезка [-50, 50]
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<int> dist(-50, 50);
+
+    for (int i = 0; i < n; i++) {
+        int element = dist(gen);
+        myStack.push(element);
+    }
+
+    cout << "Исходный стек: ";
+    stack<int> temp = myStack;
+    while (!temp.empty()) {
+        cout << temp.top() << " ";
+        temp.pop();
+    }
+    cout << endl;
+
+    // Выполняем операцию по замене максимального и минимального элементов в стеке
+    swapMinMax(myStack);
+
+    cout << "Стек после замены максимального и минимального элементов: ";
+    temp = myStack;
+    while (!temp.empty()) {
+        cout << temp.top() << " ";
+        temp.pop();
+    }
+    cout << endl;
+
+    return 0;
+}
+
+--------------------------------------------------------------------------------
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+struct Node {
+    int data;  //поле, которое хранит данные узла
+    Node* prev; //указатель на предыдущий узел в списке
+    Node* next;
+};
+
+// Функция для удаления отрицательных элементов из списка
+void deleteNegativeElements(Node*& head) {
+    Node* tekyschay = head;  // Указатель для прохода по списку
+    Node* nextNode;  // Указатель на следующий узел
+
+    while (tekyschay != nullptr) {  // Пока не достигнут конец списка
+        nextNode = tekyschay->next;  // Сохраняем ссылку на следующий узел
+
+        if (tekyschay->data < 0) {  
+            if (tekyschay->prev != nullptr) {  
+                tekyschay->prev->next = tekyschay->next;  // Устанавливаем ссылку предыдущего узла на следующий узел
+            }
+            if (tekyschay->next != nullptr) {  
+                tekyschay->next->prev = tekyschay->prev;  
+            }
+            if (tekyschay == head) {  
+                head = tekyschay->next;  
+            }
+            delete tekyschay;  // Удаляем текущий узел
+        }
+
+        tekyschay = nextNode;  // Переходим к следующему узлу
+    }
+}
+
+// Функция для печати списка
+void printList(Node* head) {
+    Node* tekyschay = head;  // Указатель для прохода по списку
+
+    while (tekyschay != nullptr) {  
+        cout << tekyschay->data << " ";  // Выводим значение текущего узла
+        tekyschay = tekyschay->next;  // Переходим к следующему узлу
+    }
+
+    cout << endl;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");  
+    int n;
+    cout << "Введите количество узлов в списке: ";
+    cin >> n;
+
+    Node* head = nullptr;  // Указатель на первый элемент списка
+    Node* tail = nullptr;  // Указатель на последний списка
+
+    srand(time(0));  // Инициализация генератора случайных чисел
+
+    for (int i = 0; i < n; i++) {  // Генерация случайных значений и создание узлов списка
+        int element = rand() % 101 - 50;  
+
+        Node* newNode = new Node;  // Создание нового узла
+        newNode->data = element;  
+        newNode->prev = nullptr;  
+        newNode->next = nullptr;  
+
+        if (head == nullptr) {  // Если список пустой
+            head = newNode;  
+            tail = newNode;  
+        }
+        else {  // Если список не пустой
+            tail->next = newNode;  // Устанавливаем ссылку следующего узла предыдущего хвоста на новый узел
+            newNode->prev = tail;  // Устанавливаем ссылку предыдущего узла нового узла на предыдущий хвост
+            tail = newNode;  // Обновляем указатель на хвост списка
+        }
+    }
+
+    cout << "Исходный список: ";
+    printList(head);  
+
+    deleteNegativeElements(head);  // Удаляем отрицательные элементы из списка
+
+    cout << "Список после удаления отрицательных элементов: ";
+    printList(head);  
+
+    Node* tekyschay = head;
+    while (tekyschay != nullptr) {  // Освобождаем память, удаляя каждый узел списка
+        Node* nextNode = tekyschay->next;  // Сохраняем ссылку на следующий узел
+        delete tekyschay;  
+        tekyschay = nextNode;  
+    }
+
+    return 0;
+}
+
+----------------------------------------------------------------------------------------
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Clothing {
+protected:
+    string name;
+
+public:
+    Clothing(const string& name) : name(name) {}
+
+    virtual void calculateFabricUsage() = 0;
+
+    virtual void displayResults() = 0;
+
+    virtual ~Clothing() {}
+};
+
+class Coat : public Clothing {
+private:
+    int size;
+
+public:
+    Coat(const string& name, int size) : Clothing(name), size(size) {}
+
+    void calculateFabricUsage() override {
+        double fabricUsage = size / 6.5 + 0.5;
+        cout << "Расход ткани на " << name << ": " << fabricUsage << endl;
+    }
+
+    void displayResults() override {
+        cout << "Название: " << name << endl;
+        cout << "Размер: " << size << endl;
+        calculateFabricUsage();
+    }
+};
+
+class Suit : public Clothing {
+private:
+    int height;
+
+public:
+    Suit(const string& name, int height) : Clothing(name), height(height) {}
+
+    void calculateFabricUsage() override {
+        double fabricUsage = 2 * height + 0.3;
+        cout << "Расход ткани на " << name << ": " << fabricUsage << endl;
+    }
+
+    void displayResults() override {
+        cout << "Название: " << name << endl;
+        cout << "Рост: " << height << endl;
+        calculateFabricUsage();
+    }
+};
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    string coatName;
+    int coatSize;
+    cout << "Введите название пальто: ";
+    cin >> coatName;
+    cout << "Введите размер пальто: ";
+    cin >> coatSize;
+
+    Clothing* coat = new Coat(coatName, coatSize);
+    coat->displayResults();
+
+    cout << endl;
+
+    string suitName;
+    int suitHeight;
+    cout << "Введите название костюма: ";
+    cin >> suitName;
+    cout << "Введите рост костюма: ";
+    cin >> suitHeight;
+
+    Clothing* suit = new Suit(suitName, suitHeight);
+    suit->displayResults();
+
+    delete coat;
+    delete suit;
+
+    return 0;
+}

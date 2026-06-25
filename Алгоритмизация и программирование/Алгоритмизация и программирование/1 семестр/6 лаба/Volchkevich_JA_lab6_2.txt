@@ -1,0 +1,28 @@
+﻿using System;
+public class Program
+{
+    public static void Main()
+    {
+        double a, b, i, c;
+        Console.WriteLine("Введите а ");
+        a = Convert.ToDouble(Console.ReadLine());
+        Console.WriteLine("Введите б ");
+        b = Convert.ToDouble(Console.ReadLine());
+        i = a + b;
+        Console.WriteLine("Сумма {i}");
+        while (i > 0)
+        {
+            
+            Console.WriteLine("Введите число ");
+            c = Convert.ToDouble(Console.ReadLine());
+            i += c;
+            if (c == 0)
+            {
+                break;
+            }
+
+            Console.WriteLine("Новая сумма {0}", i);
+
+        }
+    }
+}

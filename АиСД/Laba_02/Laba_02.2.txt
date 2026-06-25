@@ -1,0 +1,55 @@
+
+class Laba_02
+{
+    public static void Main()
+    {
+        Console.WriteLine("Сортировка выбором");
+        int srav = 0, perest = 0;
+        Random rnd = new Random();
+        Console.WriteLine("Enter the number: ");
+        int n = Convert.ToInt32(Console.ReadLine());
+        int[] arr = new int[n];
+        for (int i = 0; i < arr.Length; i++)
+        {
+            var _r = rnd.Next(0, 100);
+            if (!(arr.Contains(_r)))
+            {
+                arr[i] = _r;
+            }
+            else
+            {
+                i--;
+            }
+        }
+        Console.WriteLine("Неотсортированный массив: {0}", string.Join(", ", arr));
+        ///////////////////////
+        Console.WriteLine();
+        for (int i = 0; i < arr.Length - 1; i++)
+        {
+            //поиск минимального числа
+            int min = i;
+            for (int j = i + 1; j < arr.Length; j++)
+            {
+                srav++;
+
+                if (arr[j] < arr[min])
+                {
+                    min = j;
+                    perest++;
+                }
+               
+            }
+            //обмен элементов
+            int temp = arr[min];
+            arr[min] = arr[i];
+            arr[i] = temp;
+            
+        }
+
+        Console.WriteLine("Отсортированный массив: {0}", string.Join(", ", arr));
+
+        Console.WriteLine("srav: {0}", srav);
+        Console.WriteLine("perest:{0}", perest);
+    }
+
+}
